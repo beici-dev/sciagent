@@ -52,6 +52,55 @@ description — cannot trace to a file this repository produces. Pass them to `-
 
 ---
 
+## The paper builder
+
+`node cli.mjs paper <spec.md> --manifest results.json --results out/ --out paper.md`
+
+A manuscript written this way has slots instead of prose numbers. Every quantitative claim is a
+reference into a result file:
+
+```
+replacing a random split with 1-degree blocks moves AUC from {{auc.random:.3f}} to {{auc.blocked:.3f}},
+a gap of {{gap.point:.4f}} with a 95 percent interval of [{{gap.lo:.4f}}, {{gap.hi:.4f}}]
+```
+
+Three gates, in this order:
+
+1. **Binding.** A slot that no manifest key resolves ends the build, with the key, the section, and
+   the line. There is no placeholder and no `TBD`: a slot that does not resolve is a claim the data
+   do not support.
+2. **Claim audit.** The bound text goes through the same six rules the `audit` command applies. An
+   AUC with no stated split is a REJECT even when every slot resolved.
+3. **Emission.** A rejected manuscript is kept as a draft for inspection and never offered as
+   markdown, so no caller can write it out by accident.
+
+```
+$ node cli.mjs paper examples/bc-paper.md --manifest examples/bc-results.json --out built.md
+22 slots bound across 3 sections.
+
+verdict: PASS
+...
+manuscript emitted
+written to built.md
+```
+
+```
+$ node cli.mjs paper examples/unsupported-claim.md --manifest examples/bc-results.json
+1 slots bound across 1 sections.
+
+verdict: REJECT
+  [REJECT] auc_without_stated_split (line 5): an AUC is reported and no validation scheme is ...
+
+manuscript NOT emitted
+```
+
+The difference from every other paper-writing tool in this space: those are built to produce a
+manuscript. This one is built to decline to produce an unsupportable one, and the decline is the
+feature. Both errors caught in this line of published work — a wrong denominator and a factor-of-16
+misstatement — would have been caught by gate 1, because neither number existed in a result file.
+
+---
+
 ## What it borrows, and from where
 
 Nothing here is written from scratch where a better version exists under a permissive licence.
@@ -77,6 +126,9 @@ act on.
 audit/spatial.mjs     claim-level audit of a spatial result
 audit/numbers.mjs     number traceability against stored values
 audit/index.mjs       run both, combine the verdict
+paper/spec.mjs        parse a manuscript whose numbers are slots
+paper/bind.mjs        resolve slots against a result manifest
+paper/build.mjs       bind, audit, emit or decline
 cli.mjs               entry point
 
 formats/              Gaussian, LAMMPS, KML, CIF parsers

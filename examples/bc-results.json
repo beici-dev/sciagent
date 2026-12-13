@@ -1,0 +1,30 @@
+{
+  "dataset": {
+    "name": "British Columbia stream sediment",
+    "samples": 65008,
+    "negatives": 60479,
+    "positives": 1397,
+    "deposits": 195
+  },
+  "auc": {
+    "random": 0.931,
+    "blocked_1deg": 0.881,
+    "buffered_25km": 0.856,
+    "blocked_0_5deg": 0.895,
+    "blocked_3deg": 0.846
+  },
+  "gap": {
+    "point": 0.0413,
+    "lo": 0.0347,
+    "hi": 0.0484
+  },
+  "capture": {
+    "random_pct": 62.7,
+    "buffered_pct": 34.2,
+    "wilson_lo": 26.2,
+    "wilson_hi": 43.2
+  },
+  "residual": {
+    "range_km": 118.5
+  }
+}
