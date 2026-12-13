@@ -1,0 +1,18 @@
+repository                              stars   prof  bank  orphan  skill  fall  class
+--------------------------------------------------------------------------------------
+bytedance/deer-flow                     86402   0     4     0       33     -     SKILLS
+K-Dense-AI/scientific-agent-skills      60382   0     0     0       177    -     SKILLS
+wanshuiyin/Auto-claude-code-research-in…20789   0     0     0       197    -     SKILLS
+dzhng/deep-research                     19991   0     0     0       0      -     NONE
+SakanaAI/AI-Scientist                   15117   0     0     0       0      -     NONE
+aiming-lab/AutoResearchClaw             15073   29    3     26      41     yes   DECLARED_ONLY
+Master-cai/Research-Paper-Writing-Skill…8987    0     0     0       1      -     THIN
+WUBING2023/PaperSpine                   6571    0     0     0       14     -     THIN
+HKUDS/AI-Researcher                     5944    0     0     0       0      -     NONE
+OpenNSWM-Lab/FAROS                      3061    0     0     0       0      -     NONE
+PKU-DAIR/AutoSci                        1750    0     0     0       87     -     SKILLS
+lishix520/academic-paper-skills         1532    0     0     0       2      -     THIN
+ustc-ai4science/Science-Star            757     0     0     0       0      -     NONE
+Boom5426/Nature-Paper-Skills            725     0     0     0       28     -     SKILLS
+Denario-AI/Denario                      626     0     3     0       0      -     IMPLEMENTED
+KalarisLabs/research-agent-skills       274     0     0     0       283    -     SKILLS
