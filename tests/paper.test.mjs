@@ -138,6 +138,32 @@ test('a manuscript with an unresolved slot is not emitted', () => {
   assert.equal(r.markdown, null);
 });
 
+test('a build writes a sidecar the renderer can read', () => {
+  // The stamp on the document must come from the audit's own output, not from whoever ran the
+  // renderer. A stamp typed in is a claim about an audit; a stamp read from the sidecar is the audit.
+  const dir = tmp({
+    'paper.md': '---\ntitle: t\n---\n\n## R\n\nA random 5-fold split gives AUC {{auc.random:.3f}} ' +
+                'and grouped folds on 1 deg blocks give {{auc.blocked:.3f}}. The residual range is 118.5 km.\n',
+    'm.json': JSON.stringify(MANIFEST),
+  });
+  const r = buildPaper({ specPath: join(dir, 'paper.md'), manifestPath: join(dir, 'm.json') });
+  assert.equal(r.emitted, true);
+  const json = JSON.parse(JSON.stringify(r.audit.toJSON()));
+  assert.equal(json.severity, 'PASS');
+  assert.ok(json.reports.find((x) => x.kind === 'numbers'));
+});
+
+test('a rejected build exposes no markdown for a renderer to pick up', () => {
+  const dir = tmp({
+    'paper.md': '---\ntitle: t\n---\n\n## R\n\nAn AUC of {{auc.random:.3f}} with no scheme.\n',
+    'm.json': JSON.stringify(MANIFEST),
+  });
+  const r = buildPaper({ specPath: join(dir, 'paper.md'), manifestPath: join(dir, 'm.json') });
+  assert.equal(r.emitted, false);
+  assert.equal(r.markdown, null);
+  assert.ok(r.draft, 'the draft is still available for inspection');
+});
+
 test('a manuscript whose claim audit rejects is not emitted', () => {
   // Every slot resolves; the problem is that a bare AUC with no stated split is unsupportable.
   const dir = tmp({

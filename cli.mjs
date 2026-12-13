@@ -6,7 +6,7 @@
 //
 // Exit code is 1 when the verdict is REJECT, so this drops into a pre-submission hook or CI step.
 
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, extname, basename } from 'node:path';
 import { auditAll } from './audit/index.mjs';
 import { buildPaper, writePaper, readTextFiles } from './paper/build.mjs';
@@ -121,6 +121,21 @@ function cmdPaper(args) {
 
   if (report.emitted && args.out && writePaper(report, args.out)) {
     process.stdout.write('written to ' + args.out + '\n');
+    // A sidecar so the renderer carries the verdict rather than being told it. A stamp typed in by
+    // hand is a claim about an audit; a stamp read from the audit's own output is the audit.
+    const sidecar = args.out.replace(/\.[^.]+$/, '') + '.audit.json';
+    const numbers = report.audit.reports?.find((r) => r.kind === 'numbers');
+    writeFileSync(sidecar, JSON.stringify({
+      verdict: report.audit.severity,
+      rejected: report.audit.rejected,
+      slots: report.bound.bound.length,
+      sections: report.bound.sections.length,
+      numbers: numbers ? { checked: numbers.checked, traced: numbers.traced, unexplained: numbers.unexplained?.length ?? 0 } : null,
+      issues: (report.audit.issues ?? []).map((i) => ({ rule: i.rule, severity: i.severity, line: i.line })),
+      source: args._[1],
+      built: new Date().toISOString(),
+    }, null, 2) + '\n');
+    process.stdout.write('audit written to ' + sidecar + '\n');
   }
   return report.emitted ? 0 : 1;
 }
