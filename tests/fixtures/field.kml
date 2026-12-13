@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <Placemark>
+      <name>Sulphide showing A</name>
+      <description>gossan, 40 m width</description>
+      <Point><coordinates>-119.94207,49.95625,412</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Traverse 1</name>
+      <LineString><coordinates>-119.94,49.95,0 -119.93,49.96,0</coordinates></LineString>
+    </Placemark>
+  </Document>
+</kml>

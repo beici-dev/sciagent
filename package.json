@@ -1,0 +1,14 @@
+{
+  "name": "sciagent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A science-agent runtime: terminal daemon, scientific format layer, tool catalog, provider bridge.",
+  "scripts": {
+    "start": "node daemon/server.mjs",
+    "test": "node --test --test-force-exit tests/*.test.mjs",
+    "catalog": "node catalog/build.mjs",
+    "survey": "node agent/run.mjs --dry-run"
+  },
+  "engines": { "node": ">=22" }
+}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sciagent</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <span class="mark">sciagent</span>
+  <span id="status" class="status">connecting</span>
+</header>
+
+<main>
+  <section class="left">
+    <h2>Workspace</h2>
+    <div class="row">
+      <input id="dir" value="." spellcheck="false">
+      <button id="survey">Survey</button>
+    </div>
+    <div id="formats" class="chips"></div>
+    <ul id="files" class="files"></ul>
+  </section>
+
+  <section class="right">
+    <h2>Task</h2>
+    <div class="row">
+      <select id="provider">
+        <option value="echo">echo (offline)</option>
+        <option value="claude-cli">claude-cli</option>
+      </select>
+    </div>
+    <textarea id="task" rows="3" spellcheck="false" placeholder="What should the agent do with this workspace?">Summarise these files and say which one holds a converged calculation.</textarea>
+    <button id="run" class="primary">Run</button>
+    <pre id="out" class="out"></pre>
+
+    <h2>Terminal</h2>
+    <div class="row">
+      <input id="cmd" placeholder="command, then Enter" spellcheck="false">
+    </div>
+    <pre id="term" class="term"></pre>
+  </section>
+</main>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>
