@@ -56,7 +56,9 @@ export function bind(spec, manifest) {
     if (!leftovers) continue;
     const alreadyReported = new Set(missing.map((m) => m.key));
     for (const raw of leftovers) {
-      const key = raw.slice(2, -2).trim();
+      // The brace slice still carries the format hint ("key:.3f"); stripping it lets this scan
+      // recognise a slot the replace callback already reported under the bare key.
+      const key = raw.slice(2, -2).split(':')[0].trim();
       // A slot that failed to resolve is already in the list; this scan exists for the ones the
       // pattern never matched at all, and reporting both would double-count.
       if (alreadyReported.has(key)) continue;
