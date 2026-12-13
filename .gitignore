@@ -1,0 +1,6 @@
+﻿node_modules/
+results/
+*.log
+__pycache__/
+.DS_Store
+tests/cases/bc-manuscript.txt
