@@ -1,18 +1,59 @@
 repository                              stars   prof  bank  orphan  skill  fall  class
 --------------------------------------------------------------------------------------
-bytedance/deer-flow                     86402   0     4     0       33     -     SKILLS
-K-Dense-AI/scientific-agent-skills      60382   0     0     0       177    -     SKILLS
-wanshuiyin/Auto-claude-code-research-in…20789   0     0     0       197    -     SKILLS
+bytedance/deer-flow                     86402   0     4     0       33     -     ROLE_MODULES
+K-Dense-AI/scientific-agent-skills      60386   0     0     0       177    -     SKILLS
+khoj-ai/khoj                            38432   0     0     0       0      -     NONE
+assafelovic/gpt-researcher              31159   0     0     0       2      -     THIN
+virattt/dexter                          28081   0     0     0       3      -     THIN
+wanshuiyin/Auto-claude-code-research-in…20791   0     0     0       197    -     SKILLS
 dzhng/deep-research                     19991   0     0     0       0      -     NONE
 SakanaAI/AI-Scientist                   15117   0     0     0       0      -     NONE
 aiming-lab/AutoResearchClaw             15073   29    3     26      41     yes   DECLARED_ONLY
-Master-cai/Research-Paper-Writing-Skill…8987    0     0     0       1      -     THIN
-WUBING2023/PaperSpine                   6571    0     0     0       14     -     THIN
-HKUDS/AI-Researcher                     5944    0     0     0       0      -     NONE
+0x4m4/hexstrike-ai                      14422   0     0     0       0      -     NONE
+Master-cai/Research-Paper-Writing-Skill…8989    0     0     0       1      -     THIN
+dwzhu-pku/PaperBanana                   8034    0     2     0       1      -     ROLE_MODULES
+ahmedbahaaeldin/From-0-to-Research-Scie…7696    0     0     0       0      -     NONE
+google-research/paper-orchestra         7643    0     7     0       0      -     ROLE_MODULES
+SakanaAI/AI-Scientist-v2                7620    0     0     0       0      -     NONE
+WUBING2023/PaperSpine                   6573    0     0     0       14     -     THIN
+SamuelSchmidgall/AgentLaboratory        5965    0     0     0       0      -     NONE
+HKUDS/AI-Researcher                     5945    0     0     0       0      -     NONE
+EvoScientist/EvoScientist               5171    0     0     0       2      -     THIN
+aipoch/open-science                     4963    0     0     0       30     -     SKILLS
+synthetic-sciences/openscience          4499    0     0     0       373    -     SKILLS
+google-deepmind/science-skills          3799    0     0     0       40     -     SKILLS
+ResearAI/DeepScientist                  3431    0     1     0       22     -     SKILLS
 OpenNSWM-Lab/FAROS                      3061    0     0     0       0      -     NONE
+webfuse-com/awesome-autoresearch        2620    0     0     0       0      -     NONE
+DeepInsight-AI/DeepBI                   2384    0     2     0       0      -     ROLE_MODULES
+crshdn/mission-control                  2164    0     0     0       0      -     NONE
+VoltAgent/awesome-ai-agent-papers       1944    0     0     0       0      -     NONE
+mims-harvard/ToolUniverse               1872    0     0     0       566    -     SKILLS
 PKU-DAIR/AutoSci                        1750    0     0     0       87     -     SKILLS
+bytedance/pasa                          1672    0     0     0       0      -     NONE
+business-science/awesome-generative-ai-…1603    0     0     0       0      -     NONE
+PaperDebugger/paperdebugger             1559    0     0     0       1      -     THIN
 lishix520/academic-paper-skills         1532    0     0     0       2      -     THIN
+K-Dense-AI/k-dense-byok                 1512    0     0     0       0      -     NONE
+InternScience/SageAgent                 1474    0     16    0       0      -     ROLE_MODULES
+matlab/matlab-agentic-toolkit           1458    0     0     0       161    -     SKILLS
+Oleafly/Oleafly                         1406    0     0     0       39     -     SKILLS
+tmgthb/Autonomous-Agents                1395    0     0     0       0      -     NONE
+brayonpi/hexstellar                     1349    0     0     0       1      -     THIN
+TIGER-AI-Lab/OpenResearcher             1304    0     0     0       0      -     NONE
+polyuiislab-org/infiAgent               1189    0     0     0       16     -     THIN
+RUC-NLPIR/Arbor                         1170    0     0     0       11     -     THIN
+Xiangyue-Zhang/auto-deep-researcher-24x…1152    0     0     0       8      -     THIN
+LeonChaoX/qinyan-academic-skills        1101    0     0     0       187    -     SKILLS
+wu-yc/LabClaw                           1096    0     0     0       240    -     SKILLS
+kyky2347/ALTA                           1078    0     0     0       6      -     THIN
+shyamsaktawat/OpenAlpha_Evolve          1062    0     0     0       0      -     NONE
+opencrabs/opencrabs                     1044    0     0     0       10     -     THIN
+harbor-framework/terminal-bench-science 1033    0     0     0       3      -     THIN
+retentioneering/retentioneering-tools   952     0     0     0       4      -     THIN
+SakanaAI/AI-Scientist-v3                863     0     0     0       15     -     THIN
+Haervwe/open-webui-tools                845     0     0     0       0      -     NONE
 ustc-ai4science/Science-Star            757     0     0     0       0      -     NONE
 Boom5426/Nature-Paper-Skills            725     0     0     0       28     -     SKILLS
-Denario-AI/Denario                      626     0     3     0       0      -     IMPLEMENTED
+Denario-AI/Denario                      626     0     3     0       0      -     ROLE_MODULES
 KalarisLabs/research-agent-skills       274     0     0     0       283    -     SKILLS
