@@ -21,9 +21,12 @@ export const PATTERNS = {
   blocked: /\bblock(?:ed)?\s*(?:cv|cross[- ]?validation|folds?|partition|split)?\b|\bspatial(?:ly)?\s+(?:block(?:ed)?|grouped|aware)\b|\bgrouped\s+(?:cv|cross[- ]?validation|folds?)\b|\bcontiguous\s+(?:blocks?|folds?)\b/i,
   buffer: /\b(?:buffer(?:ed)?|withhold\w*|held[- ]out\s+deposits?|target[- ]withhold\w*|distance[- ]threshold\w*|excluded?\s+within)\b/i,
   blockSize: /\b\d+(?:\.\d+)?\s*(?:deg(?:ree)?s?|°)\b|\b\d+(?:\.\d+)?\s*km\b/i,
-  range: /\b(?:range|correlation\s+length|variogram|effective\s+range)\b[^.\n]{0,40}?\bkm\b/i,
+    // The window must allow a decimal point: a range of "118.5 km" contains one, and an
+    // earlier version excluded dots to avoid crossing a sentence boundary, which made the
+    // rule fire on every correctly reported range.
+    range: /\b(?:range|correlation\s+length|variogram|effective\s+range)\b[^\n]{0,40}?\bkm\b/i,
   locatability: /\blocatabilit\w*\b/i,
-  gridCaveat: /\b(?:grid|bin(?:ning|size)?|resolution)\b[^.\n]{0,80}?\b(?:depend\w*|sensitive|varies|not\s+comparable)\b|\b(?:depend\w*|sensitive|varies)\b[^.\n]{0,80}?\b(?:grid|bin(?:ning|size)?|resolution)\b/i,
+  gridCaveat: /\b(?:grid|bin(?:ning|size)?|resolution)\b[^\n]{0,80}?\b(?:depend\w*|sensitive|varies|not\s+comparable)\b|\b(?:depend\w*|sensitive|varies)\b[^\n]{0,80}?\b(?:grid|bin(?:ning|size)?|resolution)\b/i,
   // An interval written as brackets, as a plus-minus in either glyph, or as a parenthesised range.
   interval: /\[\s*\d*\.?\d+\s*,\s*\d*\.?\d+\s*\]|\(\s*\d*\.?\d+\s*,\s*\d*\.?\d+\s*\)|(?:±|\+[-\u2212])\s*\d/,
   proportion: /(\d{1,3}(?:\.\d)?)\s*%/g,
