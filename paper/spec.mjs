@@ -8,7 +8,10 @@
 // Slot syntax: {{key}} or {{key.2}} for two decimal places, {{key:.3f}} for an explicit format.
 // A slot that appears in square brackets is an interval bound and formats the same way.
 
-const SLOT = /\{\{\s*([a-zA-Z_][\w.]*?)\s*(?::\s*(\.[0-9]+[fd]|[0-9]*\.?[0-9]*[fde]))?\s*\}\}/g;
+// The format hint accepts a trailing % meaning the stored value is a proportion and the manuscript
+// prints a percentage. Writing 0.6271 with .1f gives 0.6 percent, which is off by a factor of a
+// hundred and reads as a different claim.
+const SLOT = /\{\{\s*([a-zA-Z_][\w.]*?)\s*(?::\s*(\.[0-9]+[fd]?%?|[0-9]*\.?[0-9]*[fde]%?))?\s*\}\}/g;
 
 export function parseSpec(text) {
   // Front matter is a YAML-ish header between --- lines. It is parsed shallowly on purpose: a paper
@@ -65,6 +68,14 @@ export function format(value, hint) {
   if (typeof value === 'string') return value;
   if (value === null || value === undefined || Number.isNaN(value)) return null;
   if (!hint) return String(value);
+  if (hint.endsWith('%')) {
+    const inner = hint.slice(0, -1);
+    const scaled = Number(value) * 100;
+    if (!inner) return String(Math.round(scaled));
+    // A bare decimal count means fixed point: ".1%" is one decimal place, not one significant digit.
+    const shaped = /^\.[0-9]+$/.test(inner) ? inner + 'f' : inner;
+    return format(scaled, shaped);
+  }
   const m = hint.match(/^\.([0-9]+)([fd])$/);
   if (m) {
     const places = Number(m[1]);

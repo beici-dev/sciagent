@@ -53,6 +53,13 @@ test('formatting honours the decimal count', () => {
   assert.equal(format(65008, null), '65008');
 });
 
+test('percent format scales a stored proportion', () => {
+  // 0.6271 printed with .1f gives 0.6, which is off by a hundred and reads as a different claim.
+  assert.equal(format(0.6271, '.1%'), '62.7');
+  assert.equal(format(0.6271, '.2%'), '62.71');
+  assert.equal(format(0.6271, '%'), '63');
+});
+
 test('nested manifests flatten to dotted keys', () => {
   const flat = flatten(MANIFEST);
   assert.equal(flat['auc.random'], 0.931);

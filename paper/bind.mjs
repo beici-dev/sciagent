@@ -28,7 +28,7 @@ export function bind(spec, manifest) {
   const missing = [];
 
   const sections = spec.sections.map((section) => {
-    const text = section.text.replace(/\{\{\s*([a-zA-Z_][\w.]*?)\s*(?::\s*(\.[0-9]+[fd]|[0-9]*\.?[0-9]*[fde]))?\s*\}\}/g,
+    const text = section.text.replace(/\{\{\s*([a-zA-Z_][\w.]*?)\s*(?::\s*(\.[0-9]+[fd]?%?|[0-9]*\.?[0-9]*[fde]%?))?\s*\}\}/g,
       (raw, key, hint, offset) => {
         if (!(key in flat)) {
           const before = section.text.slice(0, offset);
