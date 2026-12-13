@@ -62,12 +62,19 @@ function classify({ profiles, banks, skills, declared }) {
   const orphans = Math.max(0, profiles - banks);
 
   if (profiles === 0 && banks === 0 && skills === 0 && declared.length === 0) return 'NONE';
+
+  // A system with prompt modules but no domain layer is organised by ROLE, not by domain. Counting
+  // its role files as "banks" and calling it IMPLEMENTED conflates the two: paper-orchestra's seven
+  // modules are lit_review, outline, format, section_writing and so on — each an agent, none a
+  // domain. That mistake made five systems look like they implement domain generality when they do
+  // not have a domain concept at all.
+  if (profiles === 0 && banks >= 2) return 'ROLE_MODULES';
+
   // Checked before the skills branch: a system can ship a skills pack and still route 26 of its 29
-  // declared domains to a bank that was written for something else.
+  // declared domains to a bank written for something else.
   if (profiles >= 5 && orphans >= 5) return 'DECLARED_ONLY';
   if (skills >= 20) return 'SKILLS';
-  if (banks >= 2 && profiles === 0) return 'IMPLEMENTED';
-  if (banks >= 3 && profiles <= banks * 3) return 'IMPLEMENTED';
+  if (banks >= 3 && profiles > 0) return 'IMPLEMENTED';
   if (banks >= 2) return 'PARTIAL';
   if (profiles > 0 || banks > 0 || skills > 0) return 'THIN';
   return 'NONE';
@@ -224,7 +231,8 @@ async function main() {
   --out file             also write the report to a file
 
 Classification:
-  IMPLEMENTED          number of prompt banks is commensurate with the number of profiles
+  IMPLEMENTED          a domain layer whose banks match its profiles
+  ROLE_MODULES         prompt modules organised by agent role, with no domain concept
   PARTIAL              several banks, but profiles outnumber them
   DECLARED_ONLY        many profiles, at most one bank: N domains on paper, one in practice
   THIN                 a domain hook with little behind it
