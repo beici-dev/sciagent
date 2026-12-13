@@ -1,0 +1,16 @@
+aiming-lab/AutoResearchClaw
+SakanaAI/AI-Scientist
+HKUDS/AI-Researcher
+Denario-AI/Denario
+KalarisLabs/research-agent-skills
+wanshuiyin/Auto-claude-code-research-in-sleep
+Boom5426/Nature-Paper-Skills
+Master-cai/Research-Paper-Writing-Skills
+K-Dense-AI/scientific-agent-skills
+OpenNSWM-Lab/FAROS
+PKU-DAIR/AutoSci
+lishix520/academic-paper-skills
+WUBING2023/PaperSpine
+ustc-ai4science/Science-Star
+bytedance/deer-flow
+dzhng/deep-research
