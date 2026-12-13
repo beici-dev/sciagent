@@ -91,6 +91,15 @@ test('an unbound slot is left visible rather than blanked', () => {
   assert.match(b.sections[0].text, /\{\{missing\.key\}\}/);
 });
 
+test('a slot the pattern cannot match still fails the build', () => {
+  // Keys with a space never matched the pattern, so the binder never saw them and the manuscript
+  // emitted with literal braces while reporting every slot bound.
+  const spec = parseSpec('---\ntitle: t\n---\n\nA {{families.Porphyry Cu.auc}} here.\n');
+  const b = bind(spec, { 'families.Porphyry Cu.auc': 0.876 });
+  assert.equal(b.ok, false);
+  assert.match(b.summary(), /left in the output|did not resolve/);
+});
+
 test('a null value counts as unbound', () => {
   const spec = parseSpec('---\ntitle: t\n---\n\nA {{v}} here.\n');
   const b = bind(spec, { v: null });

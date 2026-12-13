@@ -47,6 +47,24 @@ export function bind(spec, manifest) {
     return { ...section, text };
   });
 
+  // A slot the pattern does not match is invisible to the binder and survives into the manuscript as
+  // literal braces. That happened: keys containing a space or a hyphen ("families.Porphyry Cu.auc")
+  // never matched, so the build reported every slot bound while the output still contained {{...}}.
+  // Any brace left after binding is a slot that did not resolve, whatever the reason.
+  for (const section of sections) {
+    const leftovers = section.text.match(/\{\{[^}]*\}\}/g);
+    if (!leftovers) continue;
+    const alreadyReported = new Set(missing.map((m) => m.key));
+    for (const raw of leftovers) {
+      const key = raw.slice(2, -2).trim();
+      // A slot that failed to resolve is already in the list; this scan exists for the ones the
+      // pattern never matched at all, and reporting both would double-count.
+      if (alreadyReported.has(key)) continue;
+      missing.push({ key, section: section.heading, line: 0, raw,
+                     reason: 'left in the output: the key did not match a manifest entry' });
+    }
+  }
+
   return {
     ok: missing.length === 0,
     meta: spec.meta,
