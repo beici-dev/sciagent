@@ -73,7 +73,11 @@ export function auditNumbers(manuscript, known, options = {}) {
   const unexplained = [];
   let checked = 0;
 
-  const candidates = [...numbers(manuscript)];
+  // A References section is citations, not results: page ranges, volumes and years cannot trace to
+  // a result file. Audit the body before it and leave the bibliography alone.
+  const ref = manuscript.search(/^#{1,3}\s*(references|bibliography|works cited)\s*$/im);
+  const body = ref === -1 ? manuscript : manuscript.slice(0, ref);
+  const candidates = [...numbers(body)];
 
   for (const c of candidates) {
     checked += 1;
