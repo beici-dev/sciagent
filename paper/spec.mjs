@@ -85,6 +85,10 @@ export function format(value, hint) {
   const legacy = hint.match(/^([0-9]*)(?:\.([0-9]+))?([fde])$/);
   if (legacy) {
     const places = Number(legacy[2] ?? 0);
+    // The type letter matters: `.1e` asks for scientific notation. Using toFixed here turned
+    // 1.0e-10 into "0.0", which is a different claim and an obviously wrong p-value.
+    if (legacy[3] === 'e') return Number(value).toExponential(places);
+    if (legacy[3] === 'd') return Number(value).toFixed(0);
     return Number(value).toFixed(places);
   }
   return String(value);
