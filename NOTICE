@@ -1,0 +1,10 @@
+Copyright 2026 beici-dev
+
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+Third-party material
+--------------------
+
+No third-party code is vendored. Node and Python dependencies are referenced in the
+project metadata and remain under their own licences; the Agent Skill file format and
+profile shape are conventions, not copied code.
