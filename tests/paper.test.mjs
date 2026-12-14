@@ -53,6 +53,13 @@ test('formatting honours the decimal count', () => {
   assert.equal(format(65008, null), '65008');
 });
 
+test('scientific notation does not collapse to zero', () => {
+  // A p-value stored as 1.03e-10 must not print as 0.0; that is a different claim.
+  assert.equal(format(1.0377e-10, '.1e'), '1.0e-10');
+  assert.equal(format(6.226e-6, '.2e'), '6.23e-6');
+  assert.equal(format(0.00139, '.5f'), '0.00139');
+});
+
 test('percent format scales a stored proportion', () => {
   // 0.6271 printed with .1f gives 0.6, which is off by a hundred and reads as a different claim.
   assert.equal(format(0.6271, '.1%'), '62.7');
