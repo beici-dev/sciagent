@@ -173,3 +173,9 @@ test('number tracing is skipped cleanly when no results are supplied', () => {
   assert.equal(numbers.checksRun, 0);
   assert.match(numbers.summary(), /skipped/);
 });
+
+test('a references section is citations, not results', () => {
+  const text = 'The model reaches AUC 0.900.\n\n## References\n\nRoberts et al. (2017). Ecography, 40, 913-929.';
+  const report = auditNumbers(text, new Set([0.9]));
+  assert.equal(report.unexplained.length, 0);
+});
