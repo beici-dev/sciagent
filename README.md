@@ -7,6 +7,10 @@ The organising claim: an automated research tool is only as good as its ability 
 in this space are built to produce a paper. This one is built to check whether the paper's numbers
 and claims survive being read carefully, and it does that with the same rigour it applies to parsing.
 
+![Figure 1. The sciagent audit and paper-builder gates.](docs/overview.png)
+
+*Figure 1. Two-pass audit (number tracing plus six claim rules) and the three paper-builder gates. A rejected manuscript is kept as a draft for inspection and is never emitted as a deliverable.*
+
 ---
 
 ## The audit
