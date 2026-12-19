@@ -18,6 +18,29 @@ export const DEFAULT_TOLERANCE = 0.005;
 // showed up as two unexplained numbers. Real manuscripts write 74,408.
 const NUMBER_RE = /\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d{1,6}|\d+/g;
 
+// Digits in these contexts are not measurements: URLs, DOIs, version strings and years.
+// Each match is replaced by spaces of the same length, so line numbers and indices stay valid.
+// Masking is counted and reported, so the decision is visible rather than silent.
+const MASK_PATTERNS = [
+  ['url', /(?:https?:\/\/|www\.)\S+/gi],
+  ['doi', /\b10\.\d{4,9}\/[^\s)\]]+/g],
+  ['version', /\bv\d+(?:\.\d+)+/gi],
+  ['tool_version', /\b(?:python|node|npm|cmake|gcc|g\+\+|clang|cuda|opencode)\s+v?\d+(?:\.\d+)*/gi],
+  ['year', /(?<![\d.])(?:19|20)\d{2}(?![\d.])/g],
+];
+
+function maskContexts(text) {
+  const masked = {};
+  let out = text;
+  for (const [name, re] of MASK_PATTERNS) {
+    out = out.replace(re, (m) => {
+      masked[name] = (masked[name] ?? 0) + 1;
+      return ' '.repeat(m.length);
+    });
+  }
+  return { text: out, masked };
+}
+
 function parseNumber(raw) {
   return Number(raw.replace(/,/g, ''));
 }
@@ -77,7 +100,8 @@ export function auditNumbers(manuscript, known, options = {}) {
   // a result file. Audit the body before it and leave the bibliography alone.
   const ref = manuscript.search(/^#{1,3}\s*(references|bibliography|works cited)\s*$/im);
   const body = ref === -1 ? manuscript : manuscript.slice(0, ref);
-  const candidates = [...numbers(body)];
+  const { text: maskedBody, masked } = maskContexts(body);
+  const candidates = [...numbers(maskedBody)];
 
   for (const c of candidates) {
     checked += 1;
@@ -115,6 +139,7 @@ export function auditNumbers(manuscript, known, options = {}) {
     checked,
     traced: traced.length,
     unexplained,
+    masked,
     issues: unexplained.map((u) => ({
       rule: 'unexplained_number',
       severity: 'WARN',
@@ -124,11 +149,16 @@ export function auditNumbers(manuscript, known, options = {}) {
     })),
     rules: unexplained.length ? ['unexplained_number'] : [],
     summary() {
-      if (!unexplained.length) return `${checked} numbers checked, all traced.`;
+      const ctx = Object.entries(masked);
+      const ctxLine = ctx.length
+        ? `\n  masked contexts: ${ctx.map(([k, v]) => `${k} ${v}`).join(', ')}`
+        : '';
+      if (!unexplained.length) return `${checked} numbers checked, all traced.${ctxLine}`;
       const head = `${checked} numbers checked, ${traced.length} traced, ${unexplained.length} unexplained:`;
       const lines = [head];
       for (const u of unexplained.slice(0, 20)) lines.push(`  line ${u.line}: ${u.raw}`);
       if (unexplained.length > 20) lines.push(`  ... and ${unexplained.length - 20} more`);
+      if (ctxLine) lines.push(ctxLine.trim());
       return lines.join('\n');
     },
   };

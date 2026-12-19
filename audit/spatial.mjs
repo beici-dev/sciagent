@@ -28,7 +28,7 @@ export const PATTERNS = {
   locatability: /\blocatabilit\w*\b/i,
   gridCaveat: /\b(?:grid|bin(?:ning|size)?|resolution)\b[^\n]{0,80}?\b(?:depend\w*|sensitive|varies|not\s+comparable)\b|\b(?:depend\w*|sensitive|varies)\b[^\n]{0,80}?\b(?:grid|bin(?:ning|size)?|resolution)\b/i,
   // An interval written as brackets, as a plus-minus in either glyph, or as a parenthesised range.
-  interval: /\[\s*\d*\.?\d+\s*,\s*\d*\.?\d+\s*\]|\(\s*\d*\.?\d+\s*,\s*\d*\.?\d+\s*\)|(?:±|\+[-\u2212])\s*\d/,
+  interval: /\[\s*\d*\.?\d+\s*,\s*\d*\.?\d+\s*\]|\(\s*\d*\.?\d+\s*,\s*\d*\.?\d+\s*\)|(?:±|\+[-\u2212])\s*\d|\d*\.?\d+\s*\u2013\s*\d*\.?\d+/,
   proportion: /(\d{1,3}(?:\.\d)?)\s*%/g,
 };
 

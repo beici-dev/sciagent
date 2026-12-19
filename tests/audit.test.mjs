@@ -179,3 +179,19 @@ test('a references section is citations, not results', () => {
   const report = auditNumbers(text, new Set([0.9]));
   assert.equal(report.unexplained.length, 0);
 });
+
+test('digits in URLs, DOIs, versions and years are masked, and the masking is reported', () => {
+  const known = collectKnown({ 'r.csv': 'metric,value\nauc,0.922\n' });
+  const text = 'In 2026 we used Python 3.14 (https://example.org/records/25386952, doi:10.5281/zenodo.123). AUC 0.922.';
+  const report = auditNumbers(text, known);
+  assert.equal(report.unexplained.length, 0);
+  assert.ok(report.masked.year >= 1);
+  assert.ok(report.masked.url >= 1);
+  assert.ok(report.masked.tool_version >= 1);
+  assert.match(report.summary(), /masked contexts/);
+});
+
+test('an en dash range counts as an interval', () => {
+  const text = 'Enriched samples are 35.4% of the dataset (interval 2.1–9.5).';
+  assert.ok(!auditSpatialClaims(text).rules.includes('proportion_without_interval'));
+});
