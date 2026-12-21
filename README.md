@@ -1,5 +1,7 @@
 # sciagent
 
+[![CI](https://github.com/beici-dev/sciagent/actions/workflows/ci.yml/badge.svg)](https://github.com/beici-dev/sciagent/actions/workflows/ci.yml)
+
 A local scientific-agent workspace. It reads instrument output, runs a terminal session against a
 model, and audits a manuscript before a reviewer does.
 
