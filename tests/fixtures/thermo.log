@@ -1,0 +1,6 @@
+LAMMPS thermo output (synthetic)
+
+Step Temp PotEng
+0 300.0 -1230.5
+100 301.2 -1233.1
+200 302.4 -1234.0

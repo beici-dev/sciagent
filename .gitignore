@@ -1,6 +1,7 @@
 ﻿node_modules/
 results/
 *.log
+!tests/fixtures/*.log
 __pycache__/
 .DS_Store
 tests/cases/bc-manuscript.txt

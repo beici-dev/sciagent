@@ -10,7 +10,6 @@ function num(s) {
 }
 
 export function parseGaussianLog(text) {
-  const lines = text.split(/\r?\n/);
   const out = { route: null, charges: null, energies: [], geometries: [], frequencies: [], normalTermination: false };
 
   const route = text.match(/^#\S*.*$/m);
@@ -28,7 +27,6 @@ export function parseGaussianLog(text) {
   for (const m of text.matchAll(orientRe)) {
     const start = m.index + m[0].length;
     const atoms = [];
-    for (const line of lines.slice(0)) { /* placeholder, replaced below */ }
     const tail = text.slice(start).split(/\n/);
     for (const line of tail) {
       const cols = line.trim().split(/\s+/);
