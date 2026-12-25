@@ -7,7 +7,7 @@
 ## 一、浏览器（最直观）
 
 ```
-cd <local-path>
+cd sciagent
 node daemon\server.mjs
 ```
 
@@ -30,13 +30,13 @@ node daemon\server.mjs
 ### 看一个目录里有什么科学文件
 
 ```
-node agent\run.mjs --dir <local-path> --provider echo "列出这些文件"
+node agent\run.mjs --dir path\to\data --provider echo "列出这些文件"
 ```
 
 ### 只打印会送给模型的提示（不调用模型）
 
 ```
-node agent\run.mjs --dir <local-path> "分析一下" --dry-run
+node agent\run.mjs --dir path\to\data "分析一下" --dry-run
 ```
 
 **先看这个再花钱。** 它告诉你模型能看到什么。
@@ -44,7 +44,7 @@ node agent\run.mjs --dir <local-path> "分析一下" --dry-run
 ### 让真模型回答
 
 ```
-node agent\run.mjs --dir <local-path> --provider claude-cli "哪个计算收敛了？"
+node agent\run.mjs --dir path\to\data --provider claude-cli "哪个计算收敛了？"
 ```
 
 ### 输出成 JSON（接管道用）
@@ -143,7 +143,7 @@ SCIAGENT_PORT=0 node daemon\server.mjs      # 随机端口，日志里会打印�
 
 **`claude-cli` 没反应**：先单独验一下 CLI 本身
 ```
-cmd /c "<local-path>" --version
+cmd /c claude --version
 ```
 
 **想看模型到底收到了什么**
@@ -154,7 +154,7 @@ cmd /c "<local-path>" --version
 ## 八、跑测试
 
 ```
-cd <local-path>
+cd sciagent
 npm test
 ```
 

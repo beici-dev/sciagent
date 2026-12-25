@@ -13,13 +13,15 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 
+// Sibling checkouts live one level up by default; override with BEICI_REPOS_DIR.
+const REPOS_ROOT = process.env.BEICI_REPOS_DIR || path.resolve(process.cwd(), '..');
 const REPOS = {
-  'bc-prospectivity': { dir: '<local-path>',            concept: '25000642' },
-  'spatial-cv-lab':   { dir: '<local-path>', concept: '25021236' },
-  'sedchem':          { dir: '<local-path>',        concept: '24984737' },
-  'minform':          { dir: '<local-path>',        concept: '25011912' },
-  'petrocalc':        { dir: '<local-path>',      concept: '24985366' },
-  'grainstat':        { dir: '<local-path>',      concept: '24985394' },
+  'bc-prospectivity': { dir: path.join(REPOS_ROOT, 'bc-prospectivity'), concept: '25000642' },
+  'spatial-cv-lab':   { dir: path.join(REPOS_ROOT, 'spatial-cv-lab'),   concept: '25021236' },
+  'sedchem':          { dir: path.join(REPOS_ROOT, 'sedchem'),          concept: '24984737' },
+  'minform':          { dir: path.join(REPOS_ROOT, 'minform'),          concept: '25011912' },
+  'petrocalc':        { dir: path.join(REPOS_ROOT, 'petrocalc'),        concept: '24985366' },
+  'grainstat':        { dir: path.join(REPOS_ROOT, 'grainstat'),        concept: '24985394' },
 };
 
 // A repository can legitimately cite more than its own archive: the papers are separate records.

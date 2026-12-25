@@ -1,7 +1,7 @@
 // Drives the local Claude Code CLI in print mode and streams its output.
 //
-// The CLI is invoked through cmd.exe on Windows because the npm shim is a .ps1, and the machine's
-// execution policy blocks PowerShell scripts. Going through the .cmd wrapper works regardless.
+// The CLI is invoked through cmd.exe on Windows because the npm shim is a .ps1, and Windows may
+// block PowerShell scripts under its execution policy. Going through the .cmd wrapper works regardless.
 import { spawn } from 'node:child_process';
 import { register } from './provider.mjs';
 
@@ -14,7 +14,7 @@ function commandFor(cliPath) {
 
 register('claude-cli', (options = {}) => ({
   name: 'claude-cli',
-  cliPath: options.cliPath || (isWin ? '<local-path>' : 'claude'),
+  cliPath: options.cliPath || (isWin ? 'claude.cmd' : 'claude'),
 
   async *run({ prompt, cwd, system, timeoutMs = 180000 }) {
     const { cmd, args } = commandFor(this.cliPath);
